@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FFFCF7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="學習室">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
 <title>Jessica 學習室</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;700&family=Noto+Serif+HK:wght@600;900&family=DM+Mono:wght@500&display=swap">
 <style>
-/* Single light look by choice. Layout: hub of subjects → each subject has a "mind map" ring (one arc per lesson) → lesson reader with tabs and flashcards. Every lesson owns one hue. */
+/* Single warm light look by choice, matched to the desk-lamp app icon. Layout: hub of subjects → each subject has a "mind map" ring (one arc per lesson) → lesson reader with tabs and flashcards. Every lesson owns one hue. */
 :root{
-  --bg:#F7F8FC; --surface:#FFFFFF; --ink:#141C33; --muted:#5A6482; --line:#DCE2EF;
-  --bar:#FFFFFF; --soft:#EDF1FA; --hero-a:#F6F1FF; --hero-b:#E8F1FB;
-  --brass:#C9A24B; --brass-soft:#F6EDD5; --brass-ink:#8A6A1E; --good:#2F7D5B; --again:#C2563A;
-  --c1:#7A4FA8; --c2:#1F8496; --c3:#C9553A; --c4:#2F7D5B; --c5:#C08316; --c6:#3561B0; --c7:#B8436E; --c8:#5A5FC8;
-  --recap-bg:#F4EEF9; --recap-line:#9B6BB8; --recap-ink:#5E2F7C;
-  --ev-bg:#FFF5E6; --ev-line:#EBC896; --ev-ink:#94570A;
-  --ex-bg:#EEF2FA; --zebra:#F7F9FD;
+  --bg:#FBF4E8; --surface:#FFFCF7; --ink:#2F2A25; --muted:#76695C; --line:#EADCC6;
+  --bar:#FFFCF7; --soft:#F4E9D7; --hero-a:#FCF3E3; --hero-b:#F5E6CC;
+  --brass:#E2AE45; --brass-soft:#FBEFD3; --brass-ink:#8C6216; --good:#5E8A5A; --again:#B8613F;
+  --c1:#56708F; --c2:#728245; --c3:#B8733D; --c4:#4F8063; --c5:#A97A1B; --c6:#3F5C84; --c7:#A9604F; --c8:#7D6488;
+  --recap-bg:#F3ECF0; --recap-line:#A58BA5; --recap-ink:#6A4A6A;
+  --ev-bg:#FDF1DC; --ev-line:#E8CB97; --ev-ink:#8C5A10;
+  --ex-bg:#F1F0E6; --zebra:#FBF6EE;
   --f-body:"Noto Sans HK","PingFang HK","Microsoft JhengHei",system-ui,sans-serif;
   --f-disp:"Noto Serif HK","Songti TC","PMingLiU",serif;
   --f-num:"DM Mono",ui-monospace,"SF Mono",monospace;
@@ -50,7 +50,7 @@ button{font:inherit;color:inherit}
 
 /* hero */
 .hero{background:linear-gradient(180deg,var(--hero-a),var(--hero-b));position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(201,162,75,.2),transparent 45%),radial-gradient(circle at 5% 95%,rgba(31,132,150,.12),transparent 50%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 0%,rgba(242,196,92,.35),transparent 50%),radial-gradient(circle at 95% 100%,rgba(114,130,69,.14),transparent 50%);pointer-events:none}
 .hero .wrap{position:relative;z-index:1;padding-block:14px 22px}
 .greet{font-size:13px;color:var(--muted);letter-spacing:.04em}
 .hero h2{font-family:var(--f-disp);font-weight:900;font-size:26px;line-height:1.3;margin:2px 0 0;text-wrap:balance}
@@ -60,7 +60,7 @@ button{font:inherit;color:inherit}
 .mind .seg{cursor:pointer}
 .mind text{font-family:var(--f-num)}
 .mindcap{font-size:12.5px;color:var(--muted);text-align:center}
-.goal{margin-top:16px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.goal{margin-top:16px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;background:rgba(255,252,247,.85);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 .dots{display:flex;gap:6px}
 .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;font-size:12px;color:#fff}
 .dot.on{background:var(--brass);border-color:var(--brass)}
@@ -79,7 +79,7 @@ button{font:inherit;color:inherit}
 .go svg{width:18px;height:18px}
 
 .subjects{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.subj{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;text-align:left;width:100%;cursor:pointer;border:1px solid var(--line);border-radius:20px;padding:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 13%,#fff),#fff 70%);position:relative;overflow:hidden}
+.subj{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;text-align:left;width:100%;cursor:pointer;border:1px solid var(--line);border-radius:20px;padding:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 14%,var(--surface)),var(--surface) 70%);position:relative;overflow:hidden}
 .subj .nm{font-family:var(--f-disp);font-weight:900;font-size:24px;line-height:1.2}
 .subj .en{font-size:12.5px;color:var(--lc);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .subj .meta{font-size:13px;color:var(--muted);grid-column:1}
@@ -113,7 +113,7 @@ button{font:inherit;color:inherit}
 .award.on svg{color:var(--brass)}
 
 /* lesson view */
-.lhero{background:linear-gradient(160deg,color-mix(in srgb,var(--lc) 16%,#fff),color-mix(in srgb,var(--lc) 5%,#fff));border-bottom:1px solid var(--line)}
+.lhero{background:linear-gradient(160deg,color-mix(in srgb,var(--lc) 15%,var(--surface)),color-mix(in srgb,var(--lc) 4%,var(--surface)));border-bottom:1px solid var(--line)}
 .lhero .wrap{padding-block:14px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
 .lhero .k{font-family:var(--f-num);font-size:12px;letter-spacing:.12em;color:var(--lc)}
 .lhero h2{font-family:var(--f-disp);font-weight:900;font-size:22px;line-height:1.35;margin:4px 0;text-wrap:balance}
@@ -161,11 +161,11 @@ details.part.done .markbtn{background:transparent;color:var(--good);border:1px s
 .example{background:var(--ex-bg)}
 .recap{background:var(--recap-bg);border:1px dashed var(--recap-line)}
 .evidence{background:var(--ev-bg);border:1px solid var(--ev-line)}
-.study{background:#ECF6F0;border:1px solid #B9D9C6}
+.study{background:#EEF2E6;border:1px solid #C9D3B4}
 .why{border:1px solid var(--line);background:var(--surface)}
 .summary{background:var(--surface);border:1px solid var(--line)}
 .ex-label,.recap-label,.evidence-label,.study-label,.why-label,.summary-title{font-weight:700;font-size:13px;margin-bottom:4px}
-.ex-label{color:var(--c2)}.recap-label{color:var(--recap-ink)}.evidence-label{color:var(--ev-ink)}.study-label{color:#24593F}.why-label{color:var(--brass-ink)}.summary-title{font-family:var(--f-disp);font-size:16px}
+.ex-label{color:var(--c2)}.recap-label{color:var(--recap-ink)}.evidence-label{color:var(--ev-ink)}.study-label{color:#4A5E2E}.why-label{color:var(--brass-ink)}.summary-title{font-family:var(--f-disp);font-size:16px}
 .formula{font-weight:700;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;margin:10px 0}
 .formula small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
 .tablewrap{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px}
@@ -212,7 +212,7 @@ mark.hl{background:var(--brass-soft);color:inherit;border-radius:3px;padding:0 1
 .shead{padding-block:18px 4px}
 .shead h2{font-family:var(--f-disp);font-size:21px;margin:0}
 
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,calc(100% + 40px + env(safe-area-inset-bottom,0px)));visibility:hidden;background:var(--surface);color:var(--ink);border:1px solid var(--brass);box-shadow:0 8px 28px rgba(20,33,63,.16);border-radius:16px;padding:12px 16px;font-size:14.5px;z-index:20;transition:transform .35s cubic-bezier(.2,.9,.3,1.2);width:min(92vw,420px);display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,calc(100% + 40px + env(safe-area-inset-bottom,0px)));visibility:hidden;background:var(--surface);color:var(--ink);border:1px solid var(--brass);box-shadow:0 8px 28px rgba(70,50,20,.16);border-radius:16px;padding:12px 16px;font-size:14.5px;z-index:20;transition:transform .35s cubic-bezier(.2,.9,.3,1.2);width:min(92vw,420px);display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
 .toast.show{transform:translate(-50%,0);visibility:visible}
 .toast:empty{display:none}
 .toast svg{width:26px;height:26px;color:var(--brass)}

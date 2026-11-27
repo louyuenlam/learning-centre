@@ -4,7 +4,7 @@
 
 ## 放上 GitHub Pages
 1. 喺 GitHub 開一個新 repository，例如 `learning`。
-2. 將呢個資料夾入面**所有檔案同資料夾**（index.html、subjects.json、manifest.json、icon.png、subjects、audio）上載到 repository 最外層。
+2. 將呢個資料夾入面**所有檔案同資料夾**（index.html、subjects.json、manifest.json、icon.png、apple-touch-icon.png、subjects、audio）上載到 repository 最外層。
    - GitHub 網頁版一次最多拖 100 個檔案，所以分 6 次上載，每次一格，唔會重複：
      1. 第 1 次：index.html、subjects.json、manifest.json、icon.png、README.md、subjects 資料夾
      2. 第 2 次：audio/fr-FR/f1（第 1 課讀音，57 個）

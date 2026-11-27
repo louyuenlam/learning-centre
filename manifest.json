@@ -3,8 +3,8 @@
  "short_name": "學習室",
  "start_url": "./",
  "display": "standalone",
- "background_color": "#F7F8FC",
- "theme_color": "#FFFFFF",
+ "background_color": "#FBF4E8",
+ "theme_color": "#FFFCF7",
  "icons": [
   {
    "src": "icon.png",
