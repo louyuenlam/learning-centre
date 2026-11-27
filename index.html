@@ -419,7 +419,23 @@ function markDone(k,btn){
 /* ---------- speech ---------- */
 let voices=[]; function loadVoices(){try{voices=speechSynthesis.getVoices();}catch(e){}}
 if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+let player=null;
 function speak(el,lang){
+  document.querySelectorAll('.fr.talking').forEach(x=>x.classList.remove('talking'));
+  try{if('speechSynthesis' in window) speechSynthesis.cancel();}catch(e){}
+  if(el.dataset.a){
+    if(player){player.pause();}
+    player=new Audio(`audio/${lang}/${el.dataset.a}.mp3`);
+    el.classList.add('talking');
+    const done=()=>el.classList.remove('talking');
+    player.onended=done;
+    player.onerror=()=>{done();deviceSpeak(el,lang);};
+    player.play().catch(()=>{done();deviceSpeak(el,lang);});
+    return;
+  }
+  deviceSpeak(el,lang);
+}
+function deviceSpeak(el,lang){
   if(!('speechSynthesis' in window)){toast('呢個瀏覽器唔支援讀音');return;}
   const text=el.textContent.replace(/→/g,'.').trim(); speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(text); u.lang=lang; u.rate=.9;
