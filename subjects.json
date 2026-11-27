@@ -1,0 +1,12 @@
+[
+ {
+  "id": "psychology",
+  "file": "subjects/psychology.json",
+  "color": 1
+ },
+ {
+  "id": "french",
+  "file": "subjects/french.json",
+  "color": 6
+ }
+]

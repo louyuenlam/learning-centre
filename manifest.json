@@ -1,0 +1,15 @@
+{
+ "name": "Jessica 學習室",
+ "short_name": "學習室",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#F7F8FC",
+ "theme_color": "#FFFFFF",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
