@@ -289,11 +289,54 @@ pre.code{white-space:pre;overflow:auto;background:var(--paper);border:1px solid 
 .toast svg{width:24px;height:24px;color:var(--brass)}
 .toast b{color:var(--brass-ink)}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:19}
+
+/* ---------- wide layout (iPad landscape, computer) ---------- */
+.side{display:none}
+@media (min-width:768px){.wrap{max-width:720px}}
+@media (min-width:1024px){
+  body.has-side .side{display:block;position:fixed;top:0;bottom:0;left:0;width:300px;z-index:7;overflow-y:auto;overscroll-behavior:contain;background:var(--card);border-right:1px solid var(--line);padding:calc(18px + env(safe-area-inset-top,0px)) 14px calc(30px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+  body.has-side #app{margin-left:300px}
+  body.has-side .tabbar{display:none}
+  body.has-side .roombody{padding-bottom:60px}
+  body.has-side .toast{left:calc(50% + 150px)}
+  body.has-side .hlbar{left:calc(50% + 150px)}
+  body.has-side .sheet{left:300px}
+  body.has-side::before{left:300px}
+  .wrap{max-width:780px}
+  .books{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .bstage{height:min(68vh,620px)}
+}
+.side .linkbtn{color:var(--lc)}
+.side-subj{display:grid;gap:0;margin:10px 4px 14px}
+.side-subj .caps{font-size:11px;color:var(--lc)}
+.side-subj b{font-family:var(--f-disp);font-weight:900;font-size:22px;line-height:1.3}
+.side-subj small{font-size:12px;color:var(--muted)}
+.side-nav{display:grid;gap:2px;margin-bottom:16px}
+.side-nav button,.slrow,.spart{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;border-radius:10px;-webkit-tap-highlight-color:transparent}
+.side-nav button{padding:8px 10px;font-size:14.5px;color:var(--muted)}
+.side-nav button svg{width:19px;height:19px}
+.side-nav button[aria-current="page"]{background:var(--tint);color:var(--ink);font-weight:700}
+.side-nav button:hover,.slrow:hover,.spart:hover{background:color-mix(in srgb,var(--tint) 60%,transparent)}
+.side-h{font-size:12px;letter-spacing:.2em;color:var(--faint);margin:4px 10px 6px}
+.slrow{padding:7px 10px;font-size:14px}
+.slrow .n{font-family:var(--f-latin);font-weight:600;font-size:17px;color:var(--faint);min-width:26px}
+.slrow .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slrow small{font-size:11.5px;color:var(--faint)}
+.slrow[aria-current="page"]{background:var(--tint);font-weight:700}
+.slrow[aria-current="page"] .n{color:var(--lc)}
+.sparts{display:grid;gap:1px;margin:4px 0 10px 36px;border-left:2px solid var(--line);padding-left:6px}
+.sparts .sh{font-size:11.5px;color:var(--faint);margin:6px 8px 2px}
+.spart{padding:6px 8px;font-size:13px;line-height:1.45;color:var(--muted);align-items:flex-start}
+.spart .pn{font-family:var(--f-latin);font-weight:600;min-width:18px;color:var(--faint)}
+.spart .tt{flex:1;min-width:0}
+.spart.done .pn{color:var(--good)}
+.spart.cur{background:var(--tint);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.toast,.cover,.pside svg{transition:none}}
 </style>
 </head>
 <body>
 <main id="app"><div class="wrap"><p class="empty">打開緊學習室…</p></div></main>
+<aside class="side" id="side" aria-label="課程目錄"></aside>
 <nav class="tabbar" id="tabbar" hidden><div class="wrap" id="tabbarInner"></div></nav>
 <canvas id="confetti" hidden></canvas>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -811,6 +854,36 @@ async function settingsAction(v){
   else if(v==='copy'){try{await navigator.clipboard.writeText(APPS_SCRIPT);toast('已經複製');}catch(e){const r=document.createRange();r.selectNodeContents($('ascode'));getSelection().removeAllRanges();getSelection().addRange(r);toast('已經選取，請手動複製');}}
 }
 if(!IS_ARTIFACT&&'serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
+
+
+/* ---------- side panel (wide screens) ---------- */
+const side=$('side'); const WIDE=matchMedia('(min-width:1024px)');
+function updateSide(){
+  const h=decodeURIComponent(location.hash.replace('#','')); const m=h.match(/^([a-z0-9]+)(?:-([a-z0-9]+))?$/);
+  const s=m&&S.find(x=>x.id===m[1]);
+  if(!s||!WIDE.matches){document.body.classList.remove('has-side'); side.innerHTML=''; return;}
+  const sub=m[2]||'', cur=sub===''?'lessons':['review','notes','brain'].includes(sub)?sub:'lesson';
+  const lid=cur==='lesson'?sub:null; const [a,b]=progS(s);
+  let x=`<button class="linkbtn" data-nav="">${I.back}學習室</button><div class="side-subj"><span class="caps">${esc(s.en)}</span><b>${esc(s.name)}</b><small>讀咗 ${a} / ${b} 個 Part</small></div><nav class="side-nav">`;
+  [['lessons','',I.lessons,'課堂'],['review','-review',I.cards,'溫習卡'],['notes','-notes',I.note,'筆記']].concat(s.brain?[['brain','-brain',I.brain,'大腦地圖']]:[]).forEach(([k,suf,ic,nm])=>x+=`<button data-nav="${s.id}${suf}" ${cur===k?'aria-current="page"':''}>${ic}${nm}</button>`);
+  x+=`</nav><div class="side-h">課程</div>`;
+  s.lessons.forEach(l=>{const [p,q]=progL(s,l), on=l.id===lid;
+    x+=`<button class="slrow" data-nav="${LK(s,l)}" ${on?'aria-current="page"':''}><span class="n">${LP(l)}</span><span class="t">${esc(l.short)}</span><small>${p===q?'✓':p?p+'/'+q:''}</small></button>`;
+    if(on){x+='<div class="sparts">';
+      l.sections.forEach(sec=>{if(sec.review) return; x+=`<div class="sh">${esc(sec.name)}</div>`;
+        sec.parts.forEach((pt,i)=>{const k=dk(s,l,sec.key,i), dn=!!state.done[k], c=state.last&&state.last.lid===l.id&&state.last.k===sec.key&&state.last.i===i;
+          x+=`<button class="spart${dn?' done':''}${c?' cur':''}" data-jump="${s.id}|${l.id}|${sec.key}|${i}"><span class="pn">${dn?'✓':pad(i+1)}</span><span class="tt">${esc(pt.title)}</span></button>`;});});
+      x+='</div>';}});
+  const y=side.scrollTop; side.innerHTML=x; side.scrollTop=y;
+  document.body.classList.add('has-side'); side.style.setProperty('--lc',col(s.color||1));
+  if(lid&&side.dataset.l!==lid){const a2=side.querySelector('.slrow[aria-current]'); if(a2) side.scrollTop=Math.max(0,a2.offsetTop-120);}
+  else if(!lid&&side.dataset.l) side.scrollTop=0;
+  side.dataset.l=lid||'';
+}
+const _wrapSide=f=>function(...a){const r=f.apply(this,a); try{updateSide();}catch(e){} return r;};
+cover=_wrapSide(cover); room=_wrapSide(room); review=_wrapSide(review); lessonView=_wrapSide(lessonView); notesView=_wrapSide(notesView); brainView=_wrapSide(brainView); settingsView=_wrapSide(settingsView); searchView=_wrapSide(searchView); markDone=_wrapSide(markDone);
+WIDE.addEventListener?WIDE.addEventListener('change',updateSide):WIDE.addListener(updateSide);
+app.addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS'&&e.target.open) updateSide();},true);
 
 /* ---------- routing ---------- */
 function route(){
